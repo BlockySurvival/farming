@@ -282,16 +282,18 @@ end)
 
 -- Just in case a growing type or added node is missed (also catches existing
 -- nodes added to map before timers were incorporated).
-minetest.register_abm({
-	nodenames = {"group:growing"},
-	interval = 300,
-	chance = 1,
-	catch_up = false,
-	action = function(pos, node)
-		farming.handle_growth(pos, node)
-	end
-})
-
+local enable_catchall_abm = minetest.settings:get_bool("farming_enable_catchall_abm", true)
+if enable_catchall_abm then
+	minetest.register_abm({
+		nodenames = {"group:growing"},
+		interval = 300,
+		chance = 1,
+		catch_up = false,
+		action = function(pos, node)
+			farming.handle_growth(pos, node)
+		end
+	})
+end
 
 -- Plant timer function that grows plants under the right conditions.
 function farming.plant_growth_timer(pos, elapsed, node_name)
