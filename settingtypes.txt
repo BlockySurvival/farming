@@ -1,2 +1,3 @@
 #    Contains a value used for speed of crop growth in seconds
 farming_stage_length (Farming Stage Length) float 160.0
+farming_enable_catchall_abm (Disable an expensive ABM that should rarely be needed) bool true
